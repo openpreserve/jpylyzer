@@ -600,6 +600,8 @@ class BoxValidator(Validator):
         # This list is used to keep track of number of alpha
         # channels and their respective cAssoc values
         alphaChannels = []
+        channelAssociations = {}
+        channelAssociationsAreUnique = True
 
         # Loop through box contents and validate fields
         offset = 2
@@ -632,7 +634,18 @@ class BoxValidator(Validator):
             if cTyp in [1, 2]:
                 alphaChannels.append([cTyp, cAssoc])
 
+            # In JP2 a specified type/association pair may identify only
+            # one channel (I.5.3.6). JPH permits repeated colour associations.
+            if self.format == 'jp2' and cTyp != 65535 and cAssoc != 65535:
+                channel = channelAssociations.setdefault((cTyp, cAssoc), cN)
+                if channel != cN:
+                    channelAssociationsAreUnique = False
+
             offset += 6
+
+        if self.format == 'jp2':
+            self.testFor("channelAssociationsAreUnique",
+                         channelAssociationsAreUnique)
 
         if self.format == 'jph':
             # At most one cTyp field shall be equal to 1 or 2
