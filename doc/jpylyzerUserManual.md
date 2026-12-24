@@ -1213,6 +1213,7 @@ channelDefinitionBox
 |cNIsValid<sup>\*</sup>|*cN* is within range [0, 65535] (repeated for all channels)|
 |cTypIsValid<sup>\*</sup>|*cType* is one of the values defined in Table I.16 (repeated for all channels)[^26]|
 |cAssocIsValid<sup>\*</sup>|*cAssoc* is within range [0, 65535] (repeated for all channels)|
+|channelAssociationsAreUnique|No two different channels have the same specified *cTyp* and *cAssoc* pair (JP2)|
 |noMoreThanOneAlphaChannel|At most one *cTyp* field is equal to 1 or 2 (JPH)|
 |cAssocAlphaChannelIsZero|If *cTyp* is 1 or 2, the corresponding *cAssoc* value equals 0 (JPH)|
 
